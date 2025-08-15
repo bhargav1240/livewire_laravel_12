@@ -13,6 +13,15 @@ return new class extends Migration
     {
         Schema::create('employees', function (Blueprint $table) {
             $table->id();
+            $table->string('name');
+            $table->string('email')->unique();
+            $table->string('phone')->nullable();
+            $table->decimal('salary', 10, 2)->default(0.00);
+            $table->date('hire_date')->nullable();
+            // $table->foreignId('department_id')->constrained()->onDelete('cascade');
+            $table->string('profile_picture')->nullable();
+            $table->string('status')->default('active'); // e.g., active, inactive, on_leave
+            $table->softDeletes(); // For soft deletion 
             $table->timestamps();
         });
     }

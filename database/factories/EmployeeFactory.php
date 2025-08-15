@@ -17,7 +17,14 @@ class EmployeeFactory extends Factory
     public function definition(): array
     {
         return [
-            //
+            'name' => $this->faker->name(),
+            'email' => $this->faker->unique()->safeEmail(),
+            'phone' => $this->faker->phoneNumber(),
+            'salary' => $this->faker->randomFloat(2, 30000, 100000),
+            'hire_date' => $this->faker->date(),
+            'profile_picture' => $this->faker->imageUrl(640, 480, 'people'),
+            'status' => $this->faker->randomElement(['active', 'inactive', 'on_leave']),
+            'deleted_at' => null, // For soft deletion, set to null initially
         ];
     }
 }
